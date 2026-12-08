@@ -1,6 +1,6 @@
 /*
-  Download pages. Same tokens as the portfolio: cool paper, slate ink and one red used only for
-  the primary action. Type rules from TypeUI's fundamentals: one h1, an h2 opens every section,
+  Download pages. Same tokens as the portfolio: warm paper, near-black ink and one ember accent
+  for the mark and small signals. Type rules from TypeUI's fundamentals: one h1, an h2 opens every section,
   display headings sit at ~1.05 leading with 32px below, body and buttons never under 16px,
   support text never under 14px, and buttons are never underlined.
 */
@@ -12,14 +12,14 @@
 }
 
 :root {
-  --bg: #f3f5f8;
+  --bg: #f4f4f1;
   --surface: #ffffff;
-  --surface-2: #e9edf2;
-  --line: #d8dee7;
-  --ink: #0f172a;
-  --muted: #475569;
-  --faint: #6b7789;
-  --signal: #d93036;
+  --surface-2: #ebebe6;
+  --line: #deded8;
+  --ink: #0b0d12;
+  --muted: #4c525d;
+  --faint: #666c77;
+  --signal: #ff5b2e;
   --radius: 20px;
   --pad: 8px;
   color-scheme: light dark;
@@ -27,14 +27,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1420;
-    --surface: #141b29;
-    --surface-2: #1a2333;
-    --line: #263044;
-    --ink: #e6ebf2;
-    --muted: #a3afc2;
-    --faint: #8794a9;
-    --signal: #ff5a5f;
+    --bg: #08090c;
+    --surface: #0f1115;
+    --surface-2: #161920;
+    --line: #242832;
+    --ink: #ecedf0;
+    --muted: #a2a7b2;
+    --faint: #8a8f9a;
+    --signal: #ff6a3d;
   }
 }
 
@@ -237,7 +237,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 40px 90px -50px rgb(15 23 42 / 0.45);
+  box-shadow: 0 40px 90px -50px rgb(11 13 18 / 0.45);
   max-width: 1080px;
 }
 .stage > img,
