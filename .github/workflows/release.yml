@@ -1,0 +1,67 @@
+name: Release
+
+# Builds the Windows app and attaches it to a GitHub release.
+# Run it by hand (Actions > Release > Run workflow) to get the zip as a build artifact,
+# or push a tag such as v1.0.0 to publish it on the releases page.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "opencv-python<4.11" pillow matplotlib "pyinstaller>=6.3"
+
+      # --contents-directory . keeps the model files next to the .exe, where the app looks for them.
+      - name: Build
+        run: >
+          pyinstaller main.py --noconfirm --windowed
+          --name "Age Gender Classification"
+          --icon icon.ico
+          --contents-directory .
+          --add-data "icon.ico;."
+          --add-data "opencv_face_detector.pbtxt;."
+          --add-data "opencv_face_detector_uint8.pb;."
+          --add-data "age_deploy.prototxt;."
+          --add-data "age_net.caffemodel;."
+          --add-data "gender_deploy.prototxt;."
+          --add-data "gender_net.caffemodel;."
+
+      # Ship an empty log and image folder, never the pictures in the repository.
+      - name: Package
+        shell: pwsh
+        run: |
+          $app = "dist/Age Gender Classification"
+          New-Item -ItemType Directory -Force "$app/captured_images" | Out-Null
+          Set-Content -Path "$app/log.json" -Value "[]" -NoNewline
+          Copy-Item LICENSE "$app/LICENSE.txt"
+          Compress-Archive -Path $app -DestinationPath "Age-Gender-Classification-win-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Age-Gender-Classification-win-x64
+          path: Age-Gender-Classification-win-x64.zip
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" Age-Gender-Classification-win-x64.zip
+          --title "Age & Gender Classification ${{ github.ref_name }}"
+          --notes "Windows 10 or 11, 64-bit, with a webcam. Unzip the file, then open Age Gender Classification.exe. Download page: https://darwincamahalan.github.io/human-age-gender-classification/"

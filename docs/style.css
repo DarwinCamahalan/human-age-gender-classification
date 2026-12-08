@@ -1,0 +1,441 @@
+/*
+  Download pages. Same tokens as the portfolio: cool paper, slate ink and one red used only for
+  the primary action. Type rules from TypeUI's fundamentals: one h1, an h2 opens every section,
+  display headings sit at ~1.05 leading with 32px below, body and buttons never under 16px,
+  support text never under 14px, and buttons are never underlined.
+*/
+@font-face {
+  font-family: "Geist";
+  src: url("Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #e9edf2;
+  --line: #d8dee7;
+  --ink: #0f172a;
+  --muted: #475569;
+  --faint: #6b7789;
+  --signal: #d93036;
+  --radius: 20px;
+  --pad: 8px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1420;
+    --surface: #141b29;
+    --surface-2: #1a2333;
+    --line: #263044;
+    --ink: #e6ebf2;
+    --muted: #a3afc2;
+    --faint: #8794a9;
+    --signal: #ff5a5f;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: min(1080px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/* Header and footer */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.brand svg {
+  width: 28px;
+  height: 28px;
+  color: var(--ink);
+}
+.top nav a,
+.foot a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.top nav a:hover,
+.foot a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot {
+  margin-top: 96px;
+  border-top: 1px solid var(--line);
+  padding-block: 32px;
+  font-size: 14px;
+  color: var(--faint);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.foot p {
+  margin: 0;
+}
+
+/* Hero: a centred stack with the product picture below it */
+.hero {
+  padding-top: 56px;
+  text-align: center;
+}
+.app-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 20px;
+}
+.app-icon.tile {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+h1 {
+  margin: 0 auto 32px;
+  max-width: 16ch;
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.lead {
+  margin: -16px auto 32px;
+  max-width: 34ch;
+  font-size: clamp(19px, 2.4vw, 23px);
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+.btn:hover {
+  border-color: var(--faint);
+}
+.btn.primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn.primary:hover {
+  opacity: 0.88;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.meta {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--faint);
+}
+.meta .live {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--signal);
+  vertical-align: 1px;
+}
+.os-note {
+  margin: 16px auto 0;
+  max-width: 46ch;
+  font-size: 14px;
+  color: var(--muted);
+}
+.os-note:empty {
+  display: none;
+}
+
+/* Product picture in a quiet window frame (outer radius = inner radius + padding) */
+.stage {
+  margin: 56px auto 0;
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 40px 90px -50px rgb(15 23 42 / 0.45);
+  max-width: 1080px;
+}
+.stage > img,
+.stage > video {
+  width: 100%;
+  border-radius: calc(var(--radius) - var(--pad));
+  background: var(--surface-2);
+}
+.stage.portrait {
+  max-width: 340px;
+  border-radius: 40px;
+}
+.stage.portrait > img {
+  border-radius: calc(40px - var(--pad));
+}
+
+/* Sections */
+section.block {
+  margin-top: 112px;
+}
+h2 {
+  margin: 0 0 32px;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.intro {
+  margin: -12px 0 40px;
+  max-width: 62ch;
+  font-size: 18px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.features {
+  display: grid;
+  gap: 32px 40px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.features h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.features p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.shots {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.shots.portrait {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+}
+.shots figure {
+  margin: 0;
+}
+.shots a {
+  display: block;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+.shots a:hover {
+  border-color: var(--faint);
+}
+.shots img {
+  width: 100%;
+  border-radius: 10px;
+}
+.shots figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Downloads */
+.downloads {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.downloads li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 24px 28px;
+}
+.downloads li + li {
+  border-top: 1px solid var(--line);
+}
+.downloads strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+}
+.downloads span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.downloads .size {
+  color: var(--faint);
+}
+.note {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* First open and requirements */
+.steps {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.steps:has(> :only-child) {
+  max-width: 720px;
+}
+.steps article {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.steps h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.steps ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+.steps li + li {
+  margin-top: 8px;
+}
+.needs {
+  margin: 0;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+.needs li + li {
+  margin-top: 10px;
+}
+.needs li::marker {
+  color: var(--faint);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 32px;
+  }
+  .stage {
+    margin-top: 40px;
+  }
+  section.block {
+    margin-top: 80px;
+  }
+  .downloads li {
+    padding: 20px;
+  }
+  .downloads .btn {
+    width: 100%;
+  }
+  .top nav .wide {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
