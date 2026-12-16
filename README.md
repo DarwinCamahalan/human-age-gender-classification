@@ -2,6 +2,15 @@
 A age and gender identifier machine learning desktop application for CCTV cameras in shopping malls
 
 ---
+### Run
+```
+pip install -r requirements.txt
+python main.py                      # camera
+python main.py --video clip.mp4     # or a video file
+```
+The interface is built with PySide6 (Qt) and has a light and a dark theme. The detection models are the ones in this folder.
+
+---
 ### Age and Gender Classification
 ![test](https://github.com/DarwinCamahalan/human-age-gender-classification/assets/120079195/b3578838-47f2-4841-9f7b-b22a2e64d046)
 
